@@ -16,6 +16,9 @@ import shutil
 def export_model(weights: str, imgsz: int, output_path: Path) -> None:
     from ultralytics import YOLO  # Imported lazily so --help works without deps
 
+    # Load the pretrained YOLO checkpoint for mobile deployment.
+    # Request INT8 quantization to reduce model storage requirements.
+    # Android also supports raw predictions when built-in NMS is unavailable.
     model = YOLO(weights)
     exported = Path(
         model.export(

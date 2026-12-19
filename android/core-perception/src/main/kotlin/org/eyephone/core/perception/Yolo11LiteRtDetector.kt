@@ -151,6 +151,8 @@ class Yolo11LiteRtDetector(
 
         val inputBuf = prepareInputBuffer(rgbBuffer)
         outBuf.clear()
+        // Run offline YOLO inference using the prepared camera frame.
+        // Quantized outputs are decoded before confidence filtering.
         interp.run(inputBuf, outBuf)
         dequantizeOutput(outBuf)
 
