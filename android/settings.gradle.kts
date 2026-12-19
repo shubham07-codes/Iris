@@ -20,7 +20,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "eyePhone"
+rootProject.name = "Iris"
 
 include(":app")
 include(":core-tracker")
