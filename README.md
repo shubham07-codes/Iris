@@ -1,20 +1,20 @@
-# eyePhone
+# Iris
 
 **Open-source, Android-first real-time visual and spatial-audio companion for blind and low-vision Orientation & Mobility (O&M).**
 
-- **Landing Page & 3D Eye Demo:** [https://kr812345.github.io/eyePhone/](https://kr812345.github.io/eyePhone/)
-- **Latest Alpha APK (`v0.1.2-alpha`, 10.7 MB ARM, Release-Signed):** [Direct APK](https://kr812345.github.io/eyePhone/downloads/eyePhone-v0.1.2-alpha.apk) · [ZIP Mirror (5.6 MB)](https://kr812345.github.io/eyePhone/downloads/eyePhone-v0.1.2-alpha-apk.zip) · [GitHub Release](https://github.com/kr812345/eyePhone/releases/tag/v0.1.2-alpha)
+- **Landing Page & 3D Eye Demo:** [https://kr812345.github.io/Iris/](https://kr812345.github.io/Iris/)
+- **Latest Alpha APK (`v0.1.2-alpha`, 10.7 MB ARM, Release-Signed):** [Direct APK](https://kr812345.github.io/Iris/downloads/Iris-v0.1.2-alpha.apk) · [ZIP Mirror (5.6 MB)](https://kr812345.github.io/Iris/downloads/Iris-v0.1.2-alpha-apk.zip) · [GitHub Release](https://github.com/kr812345/Iris/releases/tag/v0.1.2-alpha)
 
 > [!CAUTION]
-> **Physical Safety Notice:** eyePhone is an experimental **Orientation & Mobility (O&M) companion** designed to be used **alongside** a white cane, guide dog, and formal O&M training—**never** as a standalone primary navigation tool or medical device. Computer vision and depth estimation have blind spots (clean glass, drop-offs, sunlight glare, poor lighting, network loss).
+> **Physical Safety Notice:** Iris is an experimental **Orientation & Mobility (O&M) companion** designed to be used **alongside** a white cane, guide dog, and formal O&M training—**never** as a standalone primary navigation tool or medical device. Computer vision and depth estimation have blind spots (clean glass, drop-offs, sunlight glare, poor lighting, network loss).
 
 ---
 
-## What is eyePhone?
+## What is Iris?
 
 Most existing assistive vision apps fall into disconnected buckets: OCR/document readers (*Seeing AI*, *Google Lookout*), slow photo-based cloud Q&A (*Be My Eyes*), or hardware-locked scanners (*Apple Magnifier* on LiDAR iPhones).
 
-**eyePhone** unifies two capabilities in one open-source Android app designed around **open-ear / bone-conduction headphones** and **worst-case CPU-only phones**:
+**Iris** unifies two capabilities in one open-source Android app designed around **open-ear / bone-conduction headphones** and **worst-case CPU-only phones**:
 
 1. **Fast Reflex (Brain 1 — 100% On-Device, Offline, Millisecond Alerts):** Continuously detects obstacles, estimates distance and bearing, and sends directional **3D stereo earcons + haptics** before a collision happens—especially targeting head-height hazards (branches, low signs, open tailgates) that ground canes miss.
 2. **Slow Cortex (Brain 2 — On-Demand Conversational AI, Milestone 3):** When the user taps or asks (*"What's across the street?"*, *"Read that sign"*, *"Find the café door"*), streams low-FPS video + voice to **Gemini Live API** while injecting Brain 1's real metric distance readings into the AI's context.
@@ -53,7 +53,7 @@ Full details and workarounds are tracked in [`docs/blockers.md`](docs/blockers.m
 | :--- | :--- | :--- | :--- |
 | **B1** | Dev host has **5.8 GB RAM, 4 cores, no NVIDIA GPU** | **High** | Capped Gradle heap (`-Xmx2048m`), no emulators, CI APK builds, Colab/Kaggle ML scripts. |
 | **B2** | JDK 17 & Android SDK missing from shell `PATH` | **Low** | **Resolved:** Configured via `JAVA_HOME=/home/krishna/.local/jdk/current` & `android/local.properties`. |
-| **B3** | GitHub CLI (`gh`) login required to push new remote | **Medium** | **Resolved:** Public repo live at [`kr812345/eyePhone`](https://github.com/kr812345/eyePhone). |
+| **B3** | GitHub CLI (`gh`) login required to push new remote | **Medium** | **Resolved:** Public repo live at [`kr812345/Iris`](https://github.com/kr812345/Iris). |
 | **B4** | Physical Android phone model unconfirmed for field tests | **High** | Built for worst-case CPU-only baseline; awaiting real `adb` device validation. |
 | **B5** | COCO-80 model lacks stairs, curbs, potholes, glass, branches | **High** | Milestone 1 proves pipeline on COCO; Milestone 2 fine-tunes `YOLO11n-Hazard`. |
 | **B6** | Gemini Live API key & billing needed for Brain 2 | **Medium** | Deferred to Milestone 3; Brain 1 is 100% free & offline. |
@@ -63,7 +63,7 @@ Full details and workarounds are tracked in [`docs/blockers.md`](docs/blockers.m
 
 ## Technical Problems We Face & How We Solve Them
 
-| Technical Problem | Root Cause | eyePhone Solution |
+| Technical Problem | Root Cause | Iris Solution |
 | :--- | :--- | :--- |
 | **Cloud latency & offline blackouts** | 4G/5G upload + inference takes 300–1,500+ ms and fails in subways/elevators. | Two-Brain split: Brain 1 runs **100% locally**; cloud AI is strictly on-demand. |
 | **TTS speech is too slow for collision alerts** | Speaking *"Chair 1.2 meters left"* takes ~1.8 s (~2.5 m walked). | **Stereo-panned acoustic earcons** (pitch/tempo = distance) + **haptics** (`<50 ms`). |
