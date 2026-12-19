@@ -9,7 +9,13 @@ import kotlin.math.roundToInt
  * Minimal Text-to-Speech override reserved strictly for CRITICAL hazards where a short
  * 2-3 word callout prevents a collision without drowning out TalkBack or street sounds.
  */
-class VoiceCueEngine(context: Context) {
+class VoiceCueEngine(
+    context: Context,
+    private val guidanceSpeechRate: Float = 1.15f,
+    private val guidanceMinIntervalMs: Long = 0L
+) {
+    private var lastGuidanceAt = 0L
+
     @Volatile
     private var ready = false
 
@@ -38,9 +44,18 @@ class VoiceCueEngine(context: Context) {
     }
 
     /** Speaks a concise non-metric orientation cue (e.g. "Possible stairs ahead"). */
-    fun speakGuidance(phrase: String) {
+    @Synchronized
+    fun speakGuidance(phrase: String, force: Boolean = false) {
         if (!ready || phrase.isBlank()) return
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (guidanceMinIntervalMs > 0L && !force) {
+            if (tts.isSpeaking || now - lastGuidanceAt < guidanceMinIntervalMs) return
+        }
         try {
+            if (guidanceMinIntervalMs > 0L) {
+                tts.setSpeechRate(guidanceSpeechRate)
+                lastGuidanceAt = now
+            }
             tts.speak(phrase, TextToSpeech.QUEUE_FLUSH, null, "eyePhone-guidance")
         } catch (_: Throwable) {
         }

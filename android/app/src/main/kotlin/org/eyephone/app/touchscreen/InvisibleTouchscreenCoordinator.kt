@@ -73,7 +73,7 @@ class InvisibleTouchscreenCoordinator(context: Context) {
     private val appContext = context.applicationContext
     private val store = PanelStore(appContext)
     private val guidanceEngine = TouchscreenGuidanceEngine()
-    private val voiceEngine = VoiceCueEngine(appContext)
+    private val voiceEngine = VoiceCueEngine(appContext, guidanceSpeechRate = 0.85f, guidanceMinIntervalMs = 1500L)
     private val hapticEngine = HapticAlertEngine(appContext)
     private val textRecognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
 
@@ -524,7 +524,10 @@ class InvisibleTouchscreenCoordinator(context: Context) {
             hapticEngine.pulse(if (guidance.isOnTarget) HazardSeverity.CRITICAL else HazardSeverity.CAUTION)
         }
         if (guidance.shouldSpeak && _state.value.speechEnabled) {
-            voiceEngine.speakGuidance(guidance.message)
+            voiceEngine.speakGuidance(
+                guidance.message,
+                force = guidance.isOnTarget && _state.value.guidance?.isOnTarget != true
+            )
         }
     }
 
